@@ -10,6 +10,8 @@ interface Project {
   skills: string[];
   duration: string;
   image: string;
+  imageAlt?: string;
+  imageCredit?: string | JSX.Element;
 }
 
 const projects: Project[] = [
@@ -20,6 +22,16 @@ const projects: Project[] = [
     skills: ["Field Commissioning", "Terminal Alignment", "Hydraulic Systems", "Troubleshooting"],
     duration: "July 2026",
     image: "/images/projects/angelexpress.jpg"
+  },
+  {
+    id: "cota-gondola",
+    title: "COTA Gondola Guidance Redesign",
+    description: "Redesigned the gondola guidance system at Circuit of the Americas (COTA) in Austin, Texas. Used Siemens NX to verify clearances and established a correct bill of materials for the installation. Supported installation crews with quick, on-the-fly solutions to issues that came up on the large-scale project, while coordinating with the other teams involved.",
+    skills: ["Siemens NX", "Clearance Verification", "Bill of Materials", "Field Support", "Team Coordination"],
+    duration: "2026",
+    image: "/images/projects/cota-gondola.jpg",
+    imageAlt: "Rendering of the gondola at Circuit of the Americas, with red cabins passing the Turn 1 clubhouse",
+    imageCredit: <>Image: architectural rendering of the COTA gondola, via <a href="https://liftblog.com/2026/05/26/pulse-gondola-to-open-at-circuit-of-the-americas/" target="_blank" rel="noopener noreferrer" className="text-accent hover:text-accent/80 transition-colors duration-300">Lift Blog</a></>
   },
   {
     id: "sunlight-primo",
@@ -148,7 +160,7 @@ export default function Projects({ featured = false }: { featured?: boolean }) {
               <div className="relative h-48 overflow-hidden">
                 <img
                   src={project.image}
-                  alt={project.title}
+                  alt={project.imageAlt ?? project.title}
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-black/50 group-hover:bg-black/40 transition-colors duration-300"></div>
@@ -159,6 +171,9 @@ export default function Projects({ featured = false }: { featured?: boolean }) {
               <div className="p-6">
                 <p className="text-sm text-accent font-medium mb-4 opacity-90">{project.duration}</p>
                 <div className="text-gray-400 mb-6 text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: typeof project.description === 'string' ? project.description : project.description.map(part => typeof part === 'string' ? part : renderToString(part)).join('') }} />
+                {project.imageCredit && (
+                  <p className="text-xs text-gray-400 mb-4 -mt-2">{project.imageCredit}</p>
+                )}
                 <div className="flex flex-wrap gap-2">
                   {project.skills.map((skill) => (
                     <span
